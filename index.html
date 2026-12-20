@@ -80,15 +80,29 @@ h2 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.05; letter
 .format h3 { margin: 0 0 8px; font-size: 1.12rem; }
 .format p { margin: 0; color: var(--muted); }
 .studio { max-width: 760px; color: #d6d3ca; font-size: 1.05rem; }
-.music {
-  display: flex; justify-content: space-between; align-items: center; gap: 24px;
-  padding: 30px; background: var(--accent); color: #1c1b17; text-decoration: none;
-  transition: background .2s, transform .2s;
+.media-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start; gap: 18px;
 }
-.music:hover { background: #e5ba8b; transform: translateY(-2px); }
-.music small { display: block; text-transform: uppercase; letter-spacing: .14em; font-size: .68rem; font-weight: 700; }
-.music strong { display: block; margin-top: 5px; font-size: clamp(1.3rem, 3vw, 2rem); letter-spacing: -.04em; }
-.arrow { font-size: 2rem; }
+.media-card {
+  min-width: 0; padding: 24px; background: var(--panel);
+  border: 1px solid var(--line);
+}
+.media-card h3 {
+  margin: 0 0 18px; color: var(--accent); font-size: 1.15rem;
+}
+.player-frame {
+  display: block; width: 100%; max-width: 370px; height: 400px;
+  margin: 0 auto; border: 0; background: #fff;
+}
+.video-frame {
+  display: block; width: 100%; max-width: 315px; aspect-ratio: 9 / 16;
+  height: auto; margin: 0 auto; border: 0; background: #000;
+}
+.media-link {
+  display: inline-block; margin-top: 16px; color: var(--accent);
+  font-size: .9rem; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
 footer {
   padding: 28px 0 42px; border-top: 1px solid var(--line); color: var(--muted);
   display: flex; justify-content: space-between; gap: 20px; font-size: .82rem;
@@ -100,7 +114,7 @@ footer {
   .portrait-wrap::before { inset: 12px -12px -12px 12px; }
   .section-head { grid-template-columns: 1fr; gap: 14px; }
   section { padding: 58px 0; }
-  .grid, .formats { grid-template-columns: 1fr; }
+  .grid, .formats, .media-grid { grid-template-columns: 1fr; }
   .card { min-height: auto; }
   footer { flex-direction: column; }
 }
@@ -179,13 +193,35 @@ footer {
 
     <section>
       <div class="section-head">
-        <div><div class="section-index">06 / Слушать</div><h2>Музыка и записи</h2></div>
-        <p class="lead">Послушать музыкальный материал и познакомиться с исполнением.</p>
+        <div><div class="section-index">06 / Видео и аудио</div><h2>Послушать и посмотреть</h2></div>
+        <p class="lead">Видео с выступлением и музыкальные записи — прямо на странице.</p>
       </div>
-      <a class="music" href="https://band.link/WGoIa" target="_blank" rel="noopener noreferrer">
-        <span><small>Открыть музыку и записи</small><strong>band.link/WGoIa</strong></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
+      <div class="media-grid">
+        <div class="media-card">
+          <h3>Видео</h3>
+          <iframe
+            class="video-frame"
+            src="https://www.youtube.com/embed/DNPYK946CHg"
+            title="Герман «Звёздочка» Орехов — видео"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+          <a class="media-link" href="https://youtube.com/shorts/DNPYK946CHg" target="_blank" rel="noopener noreferrer">Открыть видео на YouTube ↗</a>
+        </div>
+        <div class="media-card">
+          <h3>Музыка</h3>
+          <iframe
+            class="player-frame"
+            src="https://band.link/WGoIa/iframe?youtube_enabled=0&amp;header=0&amp;title=1&amp;theme=light&amp;player_enabled=1&amp;picture=1&amp;footer=0"
+            title="Музыкальный плеер Германа «Звёздочка» Орехова"
+            loading="lazy"
+            scrolling="no">
+          </iframe>
+          <a class="media-link" href="https://band.link/WGoIa" target="_blank" rel="noopener noreferrer">Открыть BandLink ↗</a>
+        </div>
+      </div>
     </section>
   </main>
 
